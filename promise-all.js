@@ -1,3 +1,5 @@
+const assert = require("node:assert/strict");
+
 function loadProducts() {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -141,3 +143,41 @@ async function loadCatalogSummary(maxPrice) {
   compareBudgets().catch(error => {
   console.error(`Ошибка при загрузке каталога:`, error);
 });
+
+const actual = getCatalogSummary(
+  [{ name: "Мышь", price: 1200 }],
+  { currency: "RUB" },
+  1500
+);
+
+assert.deepStrictEqual(actual, {
+  names: ["Мышь"],
+  total: 1200,
+  currency: "RUB"
+});
+
+const actualBelowPrice = getCatalogSummary(
+  [{ name: "Мышь", price: 1200 }],
+  { currency: "RUB" },
+  1000
+);
+
+assert.deepStrictEqual(actualBelowPrice, {
+  names: [],
+  total: 0,
+  currency: "RUB"
+});
+
+const actualAtLimit = getCatalogSummary(
+    [{name: "Мышь", price: 1200}], 
+    {currency: "RUB"},
+    1200
+);
+
+assert.deepStrictEqual(actualAtLimit, {
+    names: ["Мышь"],
+    total: 1200,
+    currency: "RUB"
+})
+
+console.log("Три проверки пройдены");
