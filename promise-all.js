@@ -89,3 +89,55 @@ function getLoadStats(results){
     }, {successful: 0, failed: 0});
     return stats;
 }
+
+
+async function loadCatalogSummary(maxPrice) {
+    const [products, settings] = await Promise.all([
+        loadProducts(),
+        loadSettings()
+    ]);
+    const filteredProducts = products.filter( product => product.price <= maxPrice);
+    const names = filteredProducts.map(product => product.name);
+    const total = filteredProducts.reduce((result, product) => {
+        return result + product.price;
+    }, 0);
+    return {names, total, currency: settings.currency};
+}
+
+// loadCatalogSummary(1000)
+// .then(summary => {
+//     console.log(`Бюджет до 1000:`, summary);
+// })
+// .catch(error => {
+//     console.error(`Ошибка при загрузке каталога:`, error);
+//   });
+
+//   loadCatalogSummary(1500)
+// .then(summary => {
+//     console.log(`Бюджет до 1500:`, summary);
+// })
+// .catch(error => {
+//     console.error(`Ошибка при загрузке каталога:`, error);
+//   });
+
+  function getCatalogSummary(products, settings, maxPrice){
+    const filteredProducts = products.filter( product => product.price <= maxPrice);
+    const names = filteredProducts.map(product => product.name);
+    const total = filteredProducts.reduce((result, product) => {
+        return result + product.price;
+    }, 0);
+    return {names, total, currency: settings.currency};
+  }
+
+  async function compareBudgets() {
+     const [products, settings] = await Promise.all([
+        loadProducts(),
+        loadSettings()
+    ]);
+    console.log(`Бюджет до 1000:`, getCatalogSummary(products, settings, 1000));
+    console.log(`Бюджет до 1500:`, getCatalogSummary(products, settings, 1500));
+  }
+
+  compareBudgets().catch(error => {
+  console.error(`Ошибка при загрузке каталога:`, error);
+});
