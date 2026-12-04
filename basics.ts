@@ -82,4 +82,127 @@ function getAffordableLabels(products: Product[], budget: number): string[]{
 }
 console.log(getAffordableLabels([pen, book], 500));
 console.log(getAffordableLabels([pen, book], 900));
+
+function getDiscountedProducts(products: Product[]): Product[]{
+    return products.filter(product => product.discount !== undefined && product.discount > 0);
+}
+
+console.log(getDiscountedProducts([pen, book]));
+console.log(getDiscountedProducts([]));  
+
+function findProductByName(products: Product[], name: string): Product | undefined {
+    return products.find( product => product.name === name);
+}
+console.log(findProductByName([pen, book], "Книга"));
+console.log(findProductByName([pen, book], "Ластик"));
+
+const foundProduct = findProductByName([pen, book], "Ластик");
+
+if (foundProduct !== undefined) {
+  console.log(foundProduct.price);
+}
+else{
+    console.log("Товар не найден");
+}
+
+function getProductLabelByName(products: Product[], name: string): string{
+    const product = findProductByName(products, name);
+    if (product === undefined){
+        return "Товар не найден"
+    }
+     return getProductLabel(product);
+}
+console.log(getProductLabelByName([pen, book], "Книга"));
+console.log(getProductLabelByName([pen, book], "Ластик"));
+console.log(getProductLabelByName([], "Книга"));
+
+function getFinalPriceByName(products: Product[], name: string): number | undefined{
+    const product = findProductByName(products, name);
+    if (product === undefined ){
+        return undefined;
+    }
+    return getFinalPrice(product);
+}
+console.log(getFinalPriceByName([pen, book], "Книга"));  
+console.log(getFinalPriceByName([pen, book], "Ластик"));
+
+const gift: Product = { name: "Подарок", price: 0 };
+
+function isProductAffordableByName(products: Product[], name: string, budget: number): boolean{
+    const product = getFinalPriceByName(products, name);
+    if (product === undefined){
+        return false;
+    }
+    else{
+        return product <= budget;
+    }
+}
+console.log(isProductAffordableByName([pen, book], "Книга", 900)); 
+console.log(isProductAffordableByName([pen, book], "Книга", 500)); 
+console.log(isProductAffordableByName([pen, book], "Ластик", 500));
+console.log(isProductAffordableByName([gift], "Подарок", 0)); 
+
+function findNumberAbove(numbers: number[], limit: number): number | undefined{
+    return numbers.find( number => number > limit);
+}
+console.log(findNumberAbove([3, 10, 7], 5));
+console.log(findNumberAbove([3, 10, 7], 20));
+const foundNumber = findNumberAbove([0, 5], 10);
+if (foundNumber !== undefined) {
+  console.log(foundNumber);
+} else {
+  console.log("Число не найдено");
+}
+
+function getNumberLabel(number: number | undefined): string{
+    if (number === undefined){
+        return "Число не найдено";
+    }
+    return `Найдено: ${number}`;
+}
+console.log(getNumberLabel(0));
+console.log(getNumberLabel(10));
+console.log(getNumberLabel(undefined));
+console.log(getNumberLabel(findNumberAbove([0, 5], -1)));
+
+function formatId(id: number | string): string {
+    if (typeof id === "string"){
+  return id.toUpperCase();
+    }
+    return String(id);
+}
+console.log(formatId("ab-12"));
+console.log(formatId(123));
+
+function getValueLength(value: number | string): number{
+    if (typeof value === "string"){
+        return value.length;
+    }
+    const text = String(value);
+    return text.length;
+}
+console.log(getValueLength("Привет"));
+console.log(getValueLength(123));
+console.log(getValueLength(0));
+
+function getPurchaseMessage( products: Product[], name: string, budget: number): string{
+    const product = findProductByName(products, name);
+
+  if (product === undefined) {
+    return "Товар не найден";
+  }
+
+  const finalPrice = getFinalPrice(product);
+
+  if (finalPrice > budget) {
+    return "Недостаточно денег";
+  }
+
+  return `Можно купить: ${getProductLabel(product)}`;
+}
+console.log(getPurchaseMessage([pen, book], "Книга", 900));
+console.log(getPurchaseMessage([pen, book], "Книга", 500));
+console.log(getPurchaseMessage([pen, book], "Ластик", 500));
+console.log(getPurchaseMessage([gift], "Подарок", 0));
+
 export {};
