@@ -260,4 +260,31 @@ const emptySummary = getOrderSummary([]);
 console.assert(emptySummary.count === 0, "Пустой заказ: неверное количество");
 console.assert(emptySummary.total === 0, "Пустой заказ: неверная сумма");
 console.assert(emptySummary.name.length === 0, "Пустой заказ: названия должны отсутствовать");
+
+type ProductFilter = (product: Product) => boolean;
+
+const hasDiscount: ProductFilter = product => product.discount !== undefined && product.discount > 0;
+console.log(hasDiscount(pen));
+console.log(hasDiscount(book));
+console.log(hasDiscount({ name: "Карандаш", price: 50, discount: 0 }));
+
+function selectProducts(products: Product[], filter: ProductFilter): Product[]{
+    return products.filter(filter);
+}
+console.log(selectProducts([pen, book, gift], hasDiscount));
+
+const isUnder500: ProductFilter = product => getFinalPrice(product) <= 500;
+console.log(selectProducts([pen, book, gift], isUnder500));
+
+function createPriceFilter(budget: number): ProductFilter{
+    return (product: Product): boolean => {
+    return getFinalPrice(product) <= budget;
+  };
+}
+const isUnder100 = createPriceFilter(100);
+const isUnder900 = createPriceFilter(900);
+
+console.log(selectProducts([pen, book, gift], isUnder100));
+console.log(selectProducts([pen, book, gift], isUnder900));
+
 export {};
