@@ -205,4 +205,59 @@ console.log(getPurchaseMessage([pen, book], "Книга", 500));
 console.log(getPurchaseMessage([pen, book], "Ластик", 500));
 console.log(getPurchaseMessage([gift], "Подарок", 0));
 
+type OrderSummary = {
+    count: number;
+    total: number;
+    name: string[];
+}
+
+const summary: OrderSummary = {
+  count: 2,
+  total: 1000,
+  name: ["Ручка", "Книга"]
+}
+console.log(summary);
+
+function getOrderSummary( products: Product[]): OrderSummary{
+    return {
+    count: products.length,
+    total: getTotalPrice(products),
+    name: products.map(product => product.name)
+  };
+}
+console.log(getOrderSummary([pen, book]));
+console.log(getOrderSummary([]));
+console.log(getOrderSummary([gift]));
+console.log(getOrderSummary([pen, book, gift]));
+
+function getAffordableOrderSummary(products: Product[], budget: number): OrderSummary{
+    const product = getAffordableProducts(products, budget);
+    return getOrderSummary(product);
+}
+console.log(getAffordableOrderSummary([pen, book, gift], 100));
+console.log(getAffordableOrderSummary([pen, book], 50));
+
+function canAffordOrder(products: Product[], budget: number): boolean{
+    const product = getOrderSummary(products);
+    return product.total <= budget;
+}
+console.log(canAffordOrder([pen, book, gift], 900));
+console.log(canAffordOrder([pen, book, gift], 1000));
+console.log(canAffordOrder([], 0));
+
+function getOrderMessage(summary: OrderSummary): string{
+    if (summary.count === 0){
+        return "Заказ пуст";
+    }
+       return `Товаров: ${summary.count}. Итого: ${summary.total} ₽`;   
+}
+console.log(getOrderMessage(getOrderSummary([pen, book])));
+console.log(getOrderMessage(getOrderSummary([])));
+console.log(getOrderMessage(getOrderSummary([gift])));
+
+const emptySummary = getOrderSummary([]);
+
+console.assert(emptySummary.count === 0, "Пустой заказ: неверное количество");
+console.assert(emptySummary.total === 0, "Пустой заказ: неверная сумма");
+console.assert(emptySummary.name.length === 0, "Пустой заказ: названия должны отсутствовать");
 export {};
