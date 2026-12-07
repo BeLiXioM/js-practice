@@ -1,5 +1,6 @@
 import type { Product } from "./product";
 import { getFinalPrice } from "./product";
+import  { loadProducts } from "./load-products";
 
 export function getTotalPrice(products: Product[]): number{
         const total = products.reduce((total, product) => {
@@ -28,4 +29,11 @@ export function getOrderMessage(summary: OrderSummary): string{
     }
         return `Товаров: ${summary.count}. Итого: ${summary.total} ₽`; 
     
+}
+
+export async function loadOrderSummary(
+  shouldFail: boolean = false
+): Promise<OrderSummary>{
+    const products: Product[] = await loadProducts(shouldFail);
+    return getOrderSummary(products);
 }
