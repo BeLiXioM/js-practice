@@ -9,4 +9,3 @@ export async function loadProducts(shouldFail: boolean = false): Promise<Product
   { name: "Книга", price: 1000, discount: 10 },
 ];
 }
-
